@@ -105,3 +105,101 @@ class ReviewModel(models.Model):
 
     def __str__(self):
         return f"Review by {self.user.name} - {self.product_name}"
+
+
+# ------------------------------
+# Additional models for charts
+# ------------------------------
+
+class SalesByCategoryModel(models.Model):
+    category = models.CharField(max_length=100)
+    amount = models.DecimalField(max_digits=12, decimal_places=2)
+    date = models.DateField()
+
+    def __str__(self):
+        return f"{self.category} - {self.amount} on {self.date}"
+
+
+class CustomerLifetimeValueModel(models.Model):
+    cohort = models.CharField(max_length=50)  # e.g., YYYY-MM
+    clv = models.DecimalField(max_digits=12, decimal_places=2)
+
+    def __str__(self):
+        return f"Cohort {self.cohort}: CLV {self.clv}"
+
+
+class MarketingSpendModel(models.Model):
+    channel = models.CharField(max_length=50)
+    amount = models.DecimalField(max_digits=12, decimal_places=2)
+    date = models.DateField()
+
+    def __str__(self):
+        return f"{self.channel} - {self.amount} on {self.date}"
+
+
+class SupportTicketModel(models.Model):
+    STATUS_CHOICES = [
+        ("open", "Open"),
+        ("in_progress", "In Progress"),
+        ("resolved", "Resolved"),
+        ("closed", "Closed"),
+    ]
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Ticket {self.id} - {self.status}"
+
+
+class ConversionFunnelModel(models.Model):
+    step = models.CharField(max_length=50)
+    sequence = models.IntegerField()
+    count = models.IntegerField()
+
+    class Meta:
+        ordering = ["sequence"]
+
+    def __str__(self):
+        return f"{self.sequence}. {self.step} - {self.count}"
+
+
+class SessionMetricModel(models.Model):
+    date = models.DateField()
+    avg_duration_seconds = models.IntegerField()
+
+    def __str__(self):
+        return f"{self.date} - {self.avg_duration_seconds}s"
+
+
+class GeoSalesModel(models.Model):
+    region = models.CharField(max_length=100)
+    amount = models.DecimalField(max_digits=12, decimal_places=2)
+    date = models.DateField()
+
+    def __str__(self):
+        return f"{self.region} - {self.amount} on {self.date}"
+
+
+class InventoryTurnoverModel(models.Model):
+    item_name = models.CharField(max_length=255)
+    turnover_ratio = models.FloatField()
+    date = models.DateField()
+
+    def __str__(self):
+        return f"{self.item_name} - {self.turnover_ratio} on {self.date}"
+
+
+class RefundModel(models.Model):
+    amount = models.DecimalField(max_digits=12, decimal_places=2)
+    date = models.DateField()
+
+    def __str__(self):
+        return f"Refund {self.amount} on {self.date}"
+
+
+class SupplierPerformanceModel(models.Model):
+    supplier = models.CharField(max_length=255)
+    score = models.FloatField()
+
+    def __str__(self):
+        return f"{self.supplier} - {self.score}"

@@ -10,7 +10,8 @@
       {
         "name": "next"
       }
-    ]
+    ],
+    "types": ["recharts"]
   },
   "include": [
     "next-env.d.ts",

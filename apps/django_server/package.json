@@ -4,6 +4,8 @@
   "scripts": {
     "dev": "uv run manage.py runserver",
     "migrate": "uv run manage.py migrate",
+    "generate":"uv run manage.py makemigrations",
+    "seed":"uv run python dashboard/seed.py",
     "collectstatic": "uv run manage.py collectstatic --noinput",
     "lint": "flake8 . && isort --check-only . && black --check .",
     "format": "isort . && black ."
