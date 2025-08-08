@@ -1,0 +1,92 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Local env files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Testing
+coverage
+
+# Turbo
+.turbo
+
+# Vercel
+.vercel
+
+# Build Outputs
+.next/
+out/
+build
+dist
+
+
+# Debug
+npm-debug.log*
+
+# Misc
+.DS_Store
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.pdb
+*.egg
+*.egg-info/
+dist/
+build/
+*.manifest
+*.spec
+
+# Django
+*.log
+*.pot
+*.pyc
+*.sqlite3
+db.sqlite3
+media/
+staticfiles/
+.env
+.env.*
+
+# uv
+.venv/
+.uv/
+.uv-info.json
+
+# VSCode / IDEs
+.vscode/
+.idea/
+*.swp
+
+# macOS / Linux
+.DS_Store
+Thumbs.db
+*.sublime-project
+*.sublime-workspace
+
+# Pip wheel cache
+*.whl
+pip-wheel-metadata/
+
+# Tests
+htmlcov/
+coverage.*
+.tox/
+.nox/
+.pytest_cache/
+
+# Migrations (optional — only if you recreate often)
+**/migrations/*.pyc
+**/migrations/__pycache__/

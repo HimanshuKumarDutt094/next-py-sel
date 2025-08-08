@@ -1,0 +1,11 @@
+{
+  "name": "@workspace/django-server",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "uv run manage.py runserver",
+    "migrate": "uv run manage.py migrate",
+    "collectstatic": "uv run manage.py collectstatic --noinput",
+    "lint": "flake8 . && isort --check-only . && black --check .",
+    "format": "isort . && black ."
+  }
+}
